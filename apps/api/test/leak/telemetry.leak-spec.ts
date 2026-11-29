@@ -1302,7 +1302,13 @@ async function playGoogleScenario(app: INestApplication): Promise<void> {
   const started = await http
     .post('/api/v1/auth/google/start')
     .set(before)
-    .send({ registration: { displayName: googleSecrets.displayName, ageAttested: true } })
+    .send({
+      registration: {
+        displayName: googleSecrets.displayName,
+        ageAttested: true,
+        termsAccepted: true,
+      },
+    })
     .expect(200);
   // ADR 0015 : le départ tire une pré-session neuve, à laquelle le retour est lié.
   const startPresession = cookieOf(started, '__Host-lh_presession');
@@ -1417,7 +1423,7 @@ async function playAuthScenario(
   await http
     .post('/api/v1/auth/register')
     .set(before)
-    .send({ email, password, displayName: `Nom ${MARKER}`, ageAttested: true })
+    .send({ email, password, displayName: `Nom ${MARKER}`, ageAttested: true, termsAccepted: true })
     .expect(202);
   await background.flush();
   authSecrets.verifyToken = mail.lastToken(email.toLowerCase()) ?? '';

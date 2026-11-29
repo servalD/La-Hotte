@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Field } from './field';
 import { FormError } from './form-error';
 import { GoogleButton } from './google-button';
+import { TermsCheckbox } from './terms-checkbox';
 import { text } from './form-data';
 
 const KNOWN_ERRORS = new Set([
@@ -90,7 +91,7 @@ export function GoogleReturn() {
 function Registration() {
   const t = useTranslations('google');
   const ta = useTranslations('auth');
-  const [errors, setErrors] = useState<{ name?: string; age?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; age?: string; terms?: string }>({});
   const formRef = useRef<HTMLFormElement>(null);
 
   function collect() {
@@ -101,11 +102,13 @@ function Registration() {
     if (displayName.length < 1 || displayName.length > 60)
       next.name = ta('errors.displayNameInvalid');
     if (form.get('ageAttested') !== 'on') next.age = ta('errors.AGE_ATTESTATION_REQUIRED');
+    if (form.get('termsAccepted') !== 'on') next.terms = ta('errors.TERMS_ACCEPTANCE_REQUIRED');
     setErrors(next);
     if (Object.keys(next).length > 0) return null;
     return {
       displayName,
       ageAttested: true,
+      termsAccepted: true,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     };
   }
@@ -145,6 +148,7 @@ function Registration() {
           </p>
         ) : null}
       </div>
+      <TermsCheckbox id="g-terms" error={errors.terms} />
       <GoogleButton label={t('registerWithGoogle')} onInvalid={collect} />
     </form>
   );

@@ -205,7 +205,7 @@ jobs:
     timeout-minutes: 15
     services:
       postgres:
-        image: postgres:17.6-bookworm
+        image: postgres:17.12-bookworm
         env:
           POSTGRES_USER: wishlist
           POSTGRES_PASSWORD: wishlist

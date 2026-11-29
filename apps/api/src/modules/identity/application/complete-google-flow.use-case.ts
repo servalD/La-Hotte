@@ -9,6 +9,7 @@ import {
   EMAIL_MAX_LENGTH,
   normalizeEmail,
 } from '../domain/account';
+import { CURRENT_TERMS_VERSION } from '../domain/terms';
 import { AccountSuspendedError, InvitationRequiredError } from '../domain/account.errors';
 import { AccountRepository, BackgroundTasks, IdentitySettings } from '../domain/account.ports';
 import {
@@ -268,6 +269,8 @@ export class CompleteGoogleFlow {
       subject: claims.subject,
       identityId: this.ids.next(),
       ageAttestedAt: now,
+      termsAcceptedAt: now,
+      termsVersion: CURRENT_TERMS_VERSION,
       createdAt: now,
       pendingInvitationId: invitation?.id ?? null,
       profile: {

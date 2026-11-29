@@ -114,6 +114,9 @@ export interface NewAccount {
   readonly passwordHash: string;
   /** AUTH-08 : déclaration « 15 ans ou plus », horodatée. */
   readonly ageAttestedAt: Date;
+  /** LEG-05 : acceptation des conditions d'utilisation et de la politique de confidentialité. */
+  readonly termsAcceptedAt: Date;
+  readonly termsVersion: string;
   readonly createdAt: Date;
   readonly profile: NewProfile;
   /** AUTH-09, LNK-08 : invitation à consommer à la vérification de l'e-mail. */

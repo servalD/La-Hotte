@@ -1,3 +1,4 @@
+import { CURRENT_TERMS_VERSION } from '../../src/modules/identity/domain/terms';
 import { randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -96,6 +97,8 @@ describe('PrismaAccountRepository', () => {
           email,
           passwordHash: 'h',
           ageAttestedAt: new Date(),
+          termsAcceptedAt: new Date(),
+          termsVersion: '2026-11-29',
           createdAt: new Date(),
           profile: {
             id: randomUUID(),
@@ -288,12 +291,21 @@ describe('Parcours complet, stockage réel', () => {
     await http()
       .post('/api/v1/auth/register')
       .set(await presession())
-      .send({ email, password: PASSWORD, displayName: 'Camille', ageAttested: true })
+      .send({
+        email,
+        password: PASSWORD,
+        displayName: 'Camille',
+        ageAttested: true,
+        termsAccepted: true,
+      })
       .expect(202);
     await background.flush();
     const stored = await prisma.account.findUnique({ where: { email } });
     // AUTH-02 : argon2id réel, jamais le mot de passe en clair.
     expect(stored?.passwordHash).toMatch(/^\$argon2id\$v=19\$m=19456,t=2,p=1\$/);
+    // LEG-05 : l'acceptation des conditions est conservée avec sa version et sa date.
+    expect(stored?.termsVersion).toBe(CURRENT_TERMS_VERSION);
+    expect(stored?.termsAcceptedAt).toBeInstanceOf(Date);
     const verifyToken = mail.lastToken(email);
     await http()
       .post('/api/v1/auth/email/verify')

@@ -122,7 +122,13 @@ describe('GET /session : étiquette du compte et appareil partagé (OFF-28, OFF-
     await http()
       .post('/api/v1/auth/register')
       .set(headers)
-      .send({ email: address, password, displayName: 'Camille', ageAttested: true })
+      .send({
+        email: address,
+        password,
+        displayName: 'Camille',
+        ageAttested: true,
+        termsAccepted: true,
+      })
       .expect(202);
     await identity.background.flush();
     await http()

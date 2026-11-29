@@ -6,7 +6,7 @@
 # récente et même ABI `libssl.so.3`, donc le moteur Prisma généré à la construction
 # (`debian-openssl-3.0.x`) s'y charge. La distroless Debian 12 n'est plus reconstruite (OpenSSL en retard).
 ARG NODE_IMAGE=node:26.13.1-bookworm-slim@sha256:5df79989ed685e09f0a98019db4cebfb22fb9df1a53c0161664a011f7ff6b0f1
-ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs26-debian13:nonroot@sha256:1d736cf8b5716c07a245301f92717143215d248fd55771ee1936ef4b3302e531
+ARG RUNTIME_IMAGE=gcr.io/distroless/nodejs26-debian13:nonroot@sha256:a84242e747fbb5aaaa0180c273b6f7130ca34b3300082192ef58eea96089eb3c
 
 FROM ${NODE_IMAGE} AS build
 ENV PNPM_HOME=/pnpm \

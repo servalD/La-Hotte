@@ -40,7 +40,7 @@ const http = () => request(app.getHttpServer());
 const PASSWORD = 'une phrase de passe assez longue';
 const CALLBACK = '/api/v1/auth/google/callback';
 const RETURN = `${WEB_ORIGIN}/auth/google/return`;
-const REGISTRATION = { displayName: 'Camille', ageAttested: true };
+const REGISTRATION = { displayName: 'Camille', ageAttested: true, termsAccepted: true };
 
 function cookiesOf(res: request.Response): string[] {
   const raw = res.headers['set-cookie'] as unknown;
@@ -256,7 +256,7 @@ describe('POST /auth/google/start (ADR 0013)', () => {
     await http()
       .post('/api/v1/auth/google/start')
       .set(pre.headers)
-      .send({ registration: { displayName: 'Camille', ageAttested: false } })
+      .send({ registration: { displayName: 'Camille', ageAttested: false, termsAccepted: true } })
       .expect(400);
   });
 

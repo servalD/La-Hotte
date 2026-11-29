@@ -65,10 +65,13 @@ function email(): string {
 }
 
 function register(address: string, password = PASSWORD): request.Test {
-  return http()
-    .post('/api/v1/auth/register')
-    .set(pre)
-    .send({ email: address, password, displayName: 'Camille', ageAttested: true });
+  return http().post('/api/v1/auth/register').set(pre).send({
+    email: address,
+    password,
+    displayName: 'Camille',
+    ageAttested: true,
+    termsAccepted: true,
+  });
 }
 
 /** Compte inscrit puis vérifié par le lien reçu. */
@@ -160,6 +163,22 @@ describe('POST /auth/register (AUTH-01, AUTH-08, AUTH-09, PRO-01)', () => {
     expect(warning?.text).not.toMatch(/#[A-Za-z0-9_-]{43}/);
   });
 
+  it('LEG-05 : l’acceptation des conditions est obligatoire et ne vaut que `true`', async () => {
+    for (const termsAccepted of [false, 'true', undefined]) {
+      await http()
+        .post('/api/v1/auth/register')
+        .set(await presession())
+        .send({
+          email: email(),
+          password: PASSWORD,
+          displayName: 'Camille',
+          ageAttested: true,
+          termsAccepted,
+        })
+        .expect(400);
+    }
+  });
+
   it('AUTH-02 : le hachage a lieu même pour une adresse prise (même délai)', async () => {
     const { email: address } = await verifiedAccount();
     const spy = vi.spyOn(identity.hasher, 'hash');
@@ -174,7 +193,13 @@ describe('POST /auth/register (AUTH-01, AUTH-08, AUTH-09, PRO-01)', () => {
       await http()
         .post('/api/v1/auth/register')
         .set(await presession())
-        .send({ email: email(), password: PASSWORD, displayName: 'Camille', ageAttested })
+        .send({
+          email: email(),
+          password: PASSWORD,
+          displayName: 'Camille',
+          ageAttested,
+          termsAccepted: true,
+        })
         .expect(400);
     }
   });
@@ -203,13 +228,20 @@ describe('POST /auth/register (AUTH-01, AUTH-08, AUTH-09, PRO-01)', () => {
         password: PASSWORD,
         displayName: 'C',
         ageAttested: true,
+        termsAccepted: true,
         role: 'ADMIN',
       })
       .expect(400);
     await http()
       .post('/api/v1/auth/register')
       .set({ Origin: WEB_ORIGIN })
-      .send({ email: email(), password: PASSWORD, displayName: 'C', ageAttested: true })
+      .send({
+        email: email(),
+        password: PASSWORD,
+        displayName: 'C',
+        ageAttested: true,
+        termsAccepted: true,
+      })
       .expect(403);
   });
 

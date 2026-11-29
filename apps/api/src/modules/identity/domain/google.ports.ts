@@ -59,6 +59,9 @@ export interface NewGoogleAccount {
   readonly identityId: string;
   /** AUTH-08 : déclaration « 15 ans ou plus » faite avant le départ vers Google. */
   readonly ageAttestedAt: Date;
+  /** LEG-05 : acceptation des conditions d'utilisation et de la politique de confidentialité. */
+  readonly termsAcceptedAt: Date;
+  readonly termsVersion: string;
   readonly createdAt: Date;
   readonly profile: NewProfile;
   /** AUTH-09, LNK-08 : invitation à consommer tout de suite après la création. */

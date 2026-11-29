@@ -232,10 +232,13 @@ function countHashing(method: 'hash' | 'verify'): { done(): number } {
 
 describe('Énumération (critères de 01, AUTH-02, AUTH-06, AUTH-15)', () => {
   function register(headers: Record<string, string>, address: string, password = PASSWORD) {
-    return http()
-      .post('/api/v1/auth/register')
-      .set(headers)
-      .send({ email: address, password, displayName: 'Camille', ageAttested: true });
+    return http().post('/api/v1/auth/register').set(headers).send({
+      email: address,
+      password,
+      displayName: 'Camille',
+      ageAttested: true,
+      termsAccepted: true,
+    });
   }
 
   /** Inscrite mais jamais vérifiée (AUTH-15), par quelqu'un d'autre. */
@@ -659,7 +662,7 @@ describe('Fixation de session (ADR 0013)', () => {
     const started = await http()
       .post('/api/v1/auth/google/start')
       .set(victim.headers)
-      .send({ registration: { displayName: 'Proche', ageAttested: true } })
+      .send({ registration: { displayName: 'Proche', ageAttested: true, termsAccepted: true } })
       .expect(200);
     const fresh = cookieValue(started, PRESESSION_COOKIE);
     expect(fresh).toEqual(expect.any(String));
@@ -1144,7 +1147,13 @@ describe('Rejeu des jetons à usage unique (critères de 01)', () => {
     await http()
       .post('/api/v1/auth/register')
       .set(await anonymous())
-      .send({ email: address, password: PASSWORD, displayName: 'Camille', ageAttested: true })
+      .send({
+        email: address,
+        password: PASSWORD,
+        displayName: 'Camille',
+        ageAttested: true,
+        termsAccepted: true,
+      })
       .expect(202);
     await identity.background.flush();
     const token = identity.mail.lastToken(address) ?? '';

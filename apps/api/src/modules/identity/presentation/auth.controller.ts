@@ -116,6 +116,7 @@ export class AuthController {
       password: body.password,
       displayName: body.displayName,
       ageAttested: body.ageAttested,
+      termsAccepted: body.termsAccepted,
       ...(body.locale ? { locale: body.locale } : {}),
       ...(body.timezone ? { timezone: body.timezone } : {}),
       ...(body.invitationToken ? { invitationToken: body.invitationToken } : {}),
