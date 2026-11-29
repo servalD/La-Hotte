@@ -134,7 +134,7 @@ services:
 
   postgres:
     <<: *db-hardened
-    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
     shm_size: 256m
     mem_limit: 1g
     tmpfs: ['/tmp', '/run/postgresql']
@@ -167,7 +167,7 @@ services:
 
   redis:
     <<: *db-hardened
-    image: redis:7.4.6-alpine@sha256:3b73847e72874be07e6657b129a94761662b79bc0f679273757d4218573b2a98
+    image: redis:7.4.12-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     mem_limit: 256m
     # ADR 0013 : noeviction ; mot de passe obligatoire même sur le réseau interne.
     command:
@@ -219,7 +219,7 @@ services:
 
   postgres-obs:
     <<: *db-hardened
-    image: postgres:17.6-bookworm@sha256:f3bd19c606e442c3d7bdfa8002e03fe260a1023351e0ea4598032022b68dd6e3
+    image: postgres:17.12-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
     mem_limit: 512m
     tmpfs: ['/tmp', '/run/postgresql']
     environment:
