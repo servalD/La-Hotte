@@ -530,6 +530,7 @@ describe('inscription par invitation (AUTH-09, LNK-08)', () => {
         password: PASSWORD,
         displayName: 'Nouvelle',
         ageAttested: true,
+        termsAccepted: true,
         ...(invitationToken ? { invitationToken } : {}),
       });
   }
@@ -611,7 +612,14 @@ describe('inscription par invitation (AUTH-09, LNK-08)', () => {
     const start = await http()
       .post('/api/v1/auth/google/start')
       .set(pre)
-      .send({ registration: { displayName: 'Camille', ageAttested: true, invitationToken: token } })
+      .send({
+        registration: {
+          displayName: 'Camille',
+          ageAttested: true,
+          termsAccepted: true,
+          invitationToken: token,
+        },
+      })
       .expect(200);
     const subject = `sub${randomUUID().replaceAll('-', '')}`;
     const query = identity.google.approve(start.body.authorizationUrl as string, { subject });
@@ -630,7 +638,7 @@ describe('inscription par invitation (AUTH-09, LNK-08)', () => {
     const start = await http()
       .post('/api/v1/auth/google/start')
       .set(pre)
-      .send({ registration: { displayName: 'Camille', ageAttested: true } })
+      .send({ registration: { displayName: 'Camille', ageAttested: true, termsAccepted: true } })
       .expect(200);
     const query = identity.google.approve(start.body.authorizationUrl as string, {
       subject: `sub${randomUUID().replaceAll('-', '')}`,
@@ -714,6 +722,7 @@ describe('revue SEC-40, cycle 1', () => {
         password: PASSWORD,
         displayName: 'Nouvelle',
         ageAttested: true,
+        termsAccepted: true,
         invitationToken: token,
       })
       .expect(202);

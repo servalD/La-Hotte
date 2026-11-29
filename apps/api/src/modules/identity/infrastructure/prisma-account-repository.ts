@@ -124,6 +124,8 @@ export class PrismaAccountRepository extends AccountRepository {
             email: account.email,
             passwordHash: account.passwordHash,
             ageAttestedAt: account.ageAttestedAt,
+            termsAcceptedAt: account.termsAcceptedAt,
+            termsVersion: account.termsVersion,
             createdAt: account.createdAt,
             pendingInvitationId: account.pendingInvitationId ?? null,
           },

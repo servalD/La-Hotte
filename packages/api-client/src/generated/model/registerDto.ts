@@ -24,6 +24,8 @@ export interface RegisterDto {
   displayName: string;
   /** AUTH-08 : case « J'ai 15 ans ou plus », non précochée. Seule la valeur `true` est acceptée. */
   ageAttested: boolean;
+  /** LEG-05 : case « J'accepte les conditions d'utilisation et la politique de confidentialité », non précochée. */
+  termsAccepted: boolean;
   /**
    * Langue du navigateur ; à défaut, français.
    * @pattern ^[a-z]{2}(-[A-Z]{2})?$

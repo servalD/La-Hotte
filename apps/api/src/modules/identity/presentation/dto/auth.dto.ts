@@ -54,6 +54,11 @@ export class RegisterDto {
   @ApiProperty({ type: Boolean, enum: [true] })
   ageAttested!: true;
 
+  /** LEG-05 : case « J'accepte les conditions d'utilisation et la politique de confidentialité », non précochée. */
+  @Equals(true)
+  @ApiProperty({ type: Boolean, enum: [true] })
+  termsAccepted!: true;
+
   /** Langue du navigateur ; à défaut, français. */
   @IsOptional()
   @Matches(/^[a-z]{2}(-[A-Z]{2})?$/)
@@ -191,6 +196,11 @@ export class GoogleRegistrationDto {
   @Equals(true)
   @ApiProperty({ type: Boolean, enum: [true] })
   ageAttested!: true;
+
+  /** LEG-05 : case « J'accepte les conditions d'utilisation et la politique de confidentialité », non précochée. */
+  @Equals(true)
+  @ApiProperty({ type: Boolean, enum: [true] })
+  termsAccepted!: true;
 
   @IsOptional()
   @Matches(/^[a-z]{2}(-[A-Z]{2})?$/)

@@ -150,6 +150,11 @@ export const startGoogleSignInBody = zod.object({
         .describe(
           "AUTH-08 : case « J'ai 15 ans ou plus », non précochée. Seule la valeur `true` est acceptée.",
         ),
+      termsAccepted: zod
+        .literal(true)
+        .describe(
+          "LEG-05 : case « J'accepte les conditions d'utilisation et la politique de confidentialité », non précochée.",
+        ),
       locale: zod.string().regex(startGoogleSignInBodyRegistrationLocaleRegExp).optional(),
       timezone: zod.string().max(startGoogleSignInBodyRegistrationTimezoneMax).optional(),
       invitationToken: zod
@@ -392,6 +397,11 @@ export const registerAccountBody = zod.object({
     .literal(true)
     .describe(
       "AUTH-08 : case « J'ai 15 ans ou plus », non précochée. Seule la valeur `true` est acceptée.",
+    ),
+  termsAccepted: zod
+    .literal(true)
+    .describe(
+      "LEG-05 : case « J'accepte les conditions d'utilisation et la politique de confidentialité », non précochée.",
     ),
   locale: zod
     .string()

@@ -141,6 +141,8 @@ describe('PrismaGoogleIdentityRepository (AUTH-03)', () => {
       subject: s,
       identityId: randomUUID(),
       ageAttestedAt: new Date(),
+      termsAcceptedAt: new Date(),
+      termsVersion: '2026-11-29',
       createdAt: new Date(),
       profile: {
         id: randomUUID(),
@@ -211,7 +213,7 @@ describe('Inscription par Google de bout en bout (vrai openid-client)', () => {
         'X-CSRF-Token': pre.body.csrfToken as string,
         Origin: WEB_ORIGIN,
       })
-      .send({ registration: { displayName: 'Camille', ageAttested: true } })
+      .send({ registration: { displayName: 'Camille', ageAttested: true, termsAccepted: true } })
       .expect(200);
     // ADR 0015 : le départ tire une pré-session neuve, à laquelle le retour est lié.
     const flowPresession = (started.headers['set-cookie'] as unknown as string[])

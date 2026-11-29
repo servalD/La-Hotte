@@ -11,6 +11,7 @@ PWA de listes de souhaits et de cadeaux : plusieurs profils par compte, fiches a
 | Vocabulaire (à respecter dans le code et l'interface) | `docs/spec/00-vision-glossaire.md` |
 | Règles métier, par domaine                            | `docs/spec/01` à `11`              |
 | Modèle de données, API, tests, déploiement            | `docs/spec/12` à `14`              |
+| CGU, confidentialité, mentions légales, acceptation   | `docs/spec/16-juridique.md`        |
 | Décisions d'architecture                              | `docs/adr/`                        |
 | Erreurs, journaux, métriques, traces                  | `docs/spec/14` (OBS), ADR 0012     |
 | Ordre des travaux et modèle par tâche                 | `docs/roadmap.md`                  |

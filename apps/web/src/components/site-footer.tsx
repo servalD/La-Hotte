@@ -1,10 +1,11 @@
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { BrandMark } from '@/components/ui/icons';
 
 /**
  * Pied de page commun aux écrans connectés (UX-13). Marque et phrase d'accroche ; `children` reçoit
- * un réglage propre à l'écran. Les liens légaux s'ajouteront ici dès que ces pages existeront.
+ * un réglage propre à l'écran. Liens légaux (LEG-04).
  */
 export function SiteFooter({ children }: { children?: ReactNode }) {
   const t = useTranslations('app');
@@ -17,6 +18,17 @@ export function SiteFooter({ children }: { children?: ReactNode }) {
         </span>
         <p>{t('tagline')}</p>
       </div>
+      <nav aria-label="Informations légales" className="flex flex-wrap gap-x-4 gap-y-1">
+        <Link href="/cgu" className="underline">
+          Conditions d’utilisation
+        </Link>
+        <Link href="/confidentialite" className="underline">
+          Confidentialité
+        </Link>
+        <Link href="/mentions-legales" className="underline">
+          Mentions légales
+        </Link>
+      </nav>
       {children}
     </footer>
   );

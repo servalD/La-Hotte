@@ -8,6 +8,7 @@ import {
   normalizeEmail,
   tokenExpiry,
 } from '../domain/account';
+import { CURRENT_TERMS_VERSION } from '../domain/terms';
 import { InvitationRequiredError } from '../domain/account.errors';
 import { LinkRepository } from '../domain/link.ports';
 import { AccountRepository, BackgroundTasks, IdentitySettings } from '../domain/account.ports';
@@ -23,6 +24,8 @@ export interface RegisterAccountInput {
   readonly displayName: string;
   /** AUTH-08 : vrai seulement si la case a été cochée (le DTO refuse toute autre valeur). */
   readonly ageAttested: true;
+  /** LEG-05 : vrai seulement si la case des conditions a été cochée (le DTO refuse toute autre valeur). */
+  readonly termsAccepted: true;
   readonly locale?: string;
   readonly timezone?: string;
   /** LNK-08 : jeton d'invitation, en clair, tel que reçu. */
@@ -114,6 +117,8 @@ export class RegisterAccount {
         email: input.email,
         passwordHash: input.passwordHash,
         ageAttestedAt: now,
+        termsAcceptedAt: now,
+        termsVersion: CURRENT_TERMS_VERSION,
         createdAt: now,
         pendingInvitationId: input.invitationId,
         profile: {

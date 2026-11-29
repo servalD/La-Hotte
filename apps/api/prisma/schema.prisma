@@ -146,6 +146,9 @@ model Account {
   totpLastStep               Int?          @map("totp_last_step")
   /// AUTH-08 : absent seulement pour un compte sous tutelle (`CHECK`), dont le tuteur a déclaré l'autorité.
   ageAttestedAt              DateTime?     @map("age_attested_at") @db.Timestamptz(3)
+  /// LEG-05 : conditions d'utilisation et politique de confidentialité acceptées à l'inscription (date et version).
+  termsAcceptedAt            DateTime?     @map("terms_accepted_at") @db.Timestamptz(3)
+  termsVersion               String?       @map("terms_version") @db.VarChar(16)
   /// PRO-15 : compte tuteur ; jamais lui-même sous tutelle, et tous les profils sont enfants (déclencheurs).
   guardianAccountId          String?       @map("guardian_account_id") @db.Uuid
   /// RGPD-06 : déclaration d'autorité parentale du tuteur.

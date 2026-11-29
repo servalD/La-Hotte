@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Card, CardDescription, CardTitle } from '@/components/ui/card';
 import { BrandMark } from '@/components/ui/icons';
@@ -33,6 +34,20 @@ export function AuthShell({
         {children}
       </Card>
       {footer ? <nav className="flex flex-col gap-2 text-center text-sm">{footer}</nav> : null}
+      <nav
+        aria-label="Informations légales"
+        className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-foreground-muted"
+      >
+        <Link href="/cgu" className="underline">
+          Conditions d’utilisation
+        </Link>
+        <Link href="/confidentialite" className="underline">
+          Confidentialité
+        </Link>
+        <Link href="/mentions-legales" className="underline">
+          Mentions légales
+        </Link>
+      </nav>
     </main>
   );
 }

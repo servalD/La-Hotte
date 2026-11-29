@@ -61,6 +61,8 @@ export class PrismaGoogleIdentityRepository extends GoogleIdentityRepository {
             emailVerifiedAt: account.pendingInvitationId ? null : account.createdAt,
             passwordHash: null,
             ageAttestedAt: account.ageAttestedAt,
+            termsAcceptedAt: account.termsAcceptedAt,
+            termsVersion: account.termsVersion,
             createdAt: account.createdAt,
             pendingInvitationId: account.pendingInvitationId ?? null,
           },

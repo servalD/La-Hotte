@@ -63,3 +63,48 @@ test('inscription : la case d’âge n’est pas précochée (AUTH-08)', async (
   await page.goto('/auth/register');
   await expect(page.getByLabel('J’ai 15 ans ou plus.')).not.toBeChecked();
 });
+
+test('inscription : la case des conditions n’est pas précochée et bloque l’envoi (LEG-05)', async ({
+  page,
+}) => {
+  await page.goto('/auth/register');
+  const terms = page.getByLabel(/J’ai lu et j’accepte les conditions d’utilisation/);
+  await expect(terms).not.toBeChecked();
+  await page.getByLabel('J’ai 15 ans ou plus.').check();
+  await page.getByRole('button', { name: 'Créer mon compte', exact: true }).click();
+  await expect(terms).toHaveAttribute('aria-invalid', 'true');
+  await expect(
+    page.getByRole('alert').filter({ hasText: 'conditions d’utilisation' }),
+  ).toBeVisible();
+});
+
+// LEG-01 à LEG-04 : pages juridiques publiques, accessibles, liées depuis l’écran d’inscription.
+for (const [path, title] of [
+  ['/cgu', 'Conditions générales d’utilisation'],
+  ['/confidentialite', 'Politique de confidentialité'],
+  ['/mentions-legales', 'Mentions légales'],
+] as const) {
+  test(`${path} : page publique et accessible`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
+    expect(
+      results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+    ).toEqual([]);
+  });
+}
+
+test('inscription : liens vers les conditions et la politique de confidentialité', async ({
+  page,
+}) => {
+  await page.goto('/auth/register');
+  await expect(
+    page.getByRole('link', { name: 'conditions d’utilisation' }).first(),
+  ).toHaveAttribute('href', '/cgu');
+  await expect(page.getByRole('link', { name: 'politique de confidentialité' })).toHaveAttribute(
+    'href',
+    '/confidentialite',
+  );
+});

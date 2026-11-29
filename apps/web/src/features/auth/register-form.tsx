@@ -11,8 +11,9 @@ import { Field } from './field';
 import { FormError } from './form-error';
 import { useFragmentToken } from './fragment-token';
 import { GoogleButton } from './google-button';
+import { TermsCheckbox } from './terms-checkbox';
 
-type Errors = Partial<Record<'email' | 'password' | 'displayName' | 'age', string>>;
+type Errors = Partial<Record<'email' | 'password' | 'displayName' | 'age' | 'terms', string>>;
 
 const LOCALE = /^[a-z]{2}(-[A-Z]{2})?$/;
 
@@ -34,6 +35,7 @@ export function RegisterForm() {
     const password = text(form, 'password');
     const displayName = text(form, 'displayName').trim();
     const ageAttested = form.get('ageAttested') === 'on';
+    const termsAccepted = form.get('termsAccepted') === 'on';
     const locale = LOCALE.test(navigator.language) ? navigator.language : undefined;
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
@@ -44,6 +46,7 @@ export function RegisterForm() {
       next.displayName = t('errors.displayNameInvalid');
     }
     if (!ageAttested) next.age = t('errors.AGE_ATTESTATION_REQUIRED');
+    if (!termsAccepted) next.terms = t('errors.TERMS_ACCEPTANCE_REQUIRED');
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
@@ -55,6 +58,7 @@ export function RegisterForm() {
           password,
           displayName,
           ageAttested: true,
+          termsAccepted: true,
           locale,
           timezone,
           invitationToken,
@@ -82,11 +86,13 @@ export function RegisterForm() {
     if (displayName.length < 1 || displayName.length > 60)
       next.displayName = t('errors.displayNameInvalid');
     if (form.get('ageAttested') !== 'on') next.age = t('errors.AGE_ATTESTATION_REQUIRED');
+    if (form.get('termsAccepted') !== 'on') next.terms = t('errors.TERMS_ACCEPTANCE_REQUIRED');
     setErrors(next);
     if (Object.keys(next).length > 0) return null;
     return {
       displayName,
       ageAttested: true,
+      termsAccepted: true,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       invitationToken,
     };
@@ -154,6 +160,7 @@ export function RegisterForm() {
           </p>
         ) : null}
       </div>
+      <TermsCheckbox id="terms" error={errors.terms} />
       <FormError message={formError} />
       <Button type="submit" disabled={register.isPending}>
         {register.isPending ? t('register.submitting') : t('register.submit')}
