@@ -57,6 +57,13 @@ const envSchema = z.object({
   // EXT-30 : extraction par modèle. Facultative : sans clé, seules les données structurées servent.
   ANTHROPIC_API_KEY: z.string().min(1).optional(),
   EXTRACTION_MODEL: z.string().min(1).max(64).default('claude-haiku-5-5'),
+  // EXT-30 : extraction via OpenRouter (modèles gratuits possibles). Si la clé est présente, elle
+  // remplace Anthropic. `openrouter/free` laisse OpenRouter choisir un modèle gratuit disponible.
+  OPENROUTER_API_KEY: z.string().min(1).optional(),
+  OPENROUTER_MODEL: z.string().min(1).max(64).default('openrouter/free'),
+  // `deny` : n'utiliser que des fournisseurs qui ne conservent ni n'exploitent les requêtes ;
+  // `allow` : tous (nécessaire pour la plupart des modèles gratuits), à déclarer dans les CGU.
+  OPENROUTER_DATA_COLLECTION: z.enum(['allow', 'deny']).default('deny'),
   // NOT-15, ADR 0018 : Web Push (VAPID). Facultatif : sans clés, aucune push ne part et la clé
   // publique rendue au client est absente. Les trois vont ensemble.
   VAPID_PUBLIC_KEY: z

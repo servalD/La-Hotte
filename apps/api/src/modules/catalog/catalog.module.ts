@@ -24,6 +24,8 @@ import {
 } from './domain/extraction.ports';
 import { PageFetcher } from './domain/page-fetcher.port';
 import { ClaudeProductExtractor } from './infrastructure/claude-product-extractor';
+import { OpenRouterProductExtractor } from './infrastructure/openrouter-product-extractor';
+import { AppConfig } from '../../platform/config/env';
 import {
   InProcessExtractionQueue,
   PrismaExtractionCache,
@@ -55,7 +57,15 @@ import { ImagesController, ProductsController } from './presentation/products.co
     RunExtraction,
     FailStaleExtractions,
     { provide: PageAnalyzer, useClass: HtmlPageAnalyzer },
-    { provide: ProductExtractor, useClass: ClaudeProductExtractor },
+    {
+      // EXT-30 : OpenRouter si sa clé est renseignée, Anthropic sinon.
+      provide: ProductExtractor,
+      useFactory: (config: AppConfig) =>
+        config.env.OPENROUTER_API_KEY
+          ? new OpenRouterProductExtractor(config)
+          : new ClaudeProductExtractor(config),
+      inject: [AppConfig],
+    },
     { provide: ExtractionCache, useClass: PrismaExtractionCache },
     { provide: ExtractionQueue, useClass: InProcessExtractionQueue },
   ],
