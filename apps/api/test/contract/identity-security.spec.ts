@@ -232,16 +232,13 @@ function countHashing(method: 'hash' | 'verify'): { done(): number } {
 
 describe('Énumération (critères de 01, AUTH-02, AUTH-06, AUTH-15)', () => {
   function register(headers: Record<string, string>, address: string, password = PASSWORD) {
-    return http()
-      .post('/api/v1/auth/register')
-      .set(headers)
-      .send({
-        email: address,
-        password,
-        displayName: 'Camille',
-        ageAttested: true,
-        termsAccepted: true,
-      });
+    return http().post('/api/v1/auth/register').set(headers).send({
+      email: address,
+      password,
+      displayName: 'Camille',
+      ageAttested: true,
+      termsAccepted: true,
+    });
   }
 
   /** Inscrite mais jamais vérifiée (AUTH-15), par quelqu'un d'autre. */
