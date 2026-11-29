@@ -73,6 +73,12 @@ services:
       DEPLOY_ENVIRONMENT: production
       RELEASE: ${RELEASE:-}
       SENTRY_DSN: ${WEB_SENTRY_DSN:-}
+      # LEG-06 : identité de l'éditeur affichée dans les mentions légales, les CGU et la politique de confidentialité.
+      LEGAL_PUBLISHER_NAME: ${LEGAL_PUBLISHER_NAME:-}
+      LEGAL_PUBLISHER_ADDRESS: ${LEGAL_PUBLISHER_ADDRESS:-}
+      LEGAL_CONTACT_EMAIL: ${LEGAL_CONTACT_EMAIL:-}
+      LEGAL_HOSTING: ${LEGAL_HOSTING:-}
+      LEGAL_SITE_URL: ${LEGAL_SITE_URL:-}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     networks: [internal, obs]
 
